@@ -7,7 +7,6 @@ let
   # that cask during activation unless it remains listed in systemCasks or is
   # moved through an explicit user/admin flow.
   userCasks = [
-    "abue-ammar/tinycast/tinycast"
     "antigravity-cli"
     "caffeine"
     "chatgpt"
@@ -27,6 +26,7 @@ let
     "stremio"
     "t3-code"
     "the-unarchiver"
+    "tinycast"
     "zed"
   ];
 
@@ -40,7 +40,6 @@ let
 
   brewfile = pkgs.writeText "user-homebrew-Brewfile" ''
     tap "homebrew/cask"
-    tap "abue-ammar/tinycast"
     tap "acsandmann/tap"
     tap "crmne/tap"
     tap "manaflow-ai/cmux"
@@ -83,7 +82,6 @@ in
 
           # Trust only the exact third-party casks Home Manager installs,
           # not their full taps.
-          $DRY_RUN_CMD /opt/homebrew/bin/brew trust --cask abue-ammar/tinycast/tinycast
           $DRY_RUN_CMD /opt/homebrew/bin/brew trust --cask crmne/tap/spotifast
           $DRY_RUN_CMD /opt/homebrew/bin/brew trust --cask crmne/tap/zapfast
           $DRY_RUN_CMD /opt/homebrew/bin/brew trust --cask manaflow-ai/cmux/cmux
@@ -92,6 +90,11 @@ in
 
           if [ -f "$managed_casks" ]; then
             while IFS= read -r cask; do
+              # Tinycast moved its Apple Silicon cask to homebrew/cask.
+              # Preserve the existing installation while Homebrew migrates it.
+              if [ "$cask" = "abue-ammar/tinycast/tinycast" ]; then
+                cask="tinycast"
+              fi
               # Prune only casks this Home Manager module previously recorded as
               # managed, and never prune entries that are now classified as
               # system/admin casks.

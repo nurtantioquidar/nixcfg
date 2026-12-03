@@ -11,7 +11,6 @@
     autoMigrate = true;
 
     trust.casks = [
-      "abue-ammar/tinycast/tinycast"
       "manaflow-ai/cmux/cmux"
       "nikitabobko/tap/aerospace"
       "suruseas/opossum/opossum"
@@ -20,7 +19,6 @@
     taps = {
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
       "manaflow-ai/homebrew-cmux" = inputs.homebrew-cmux;
-      "abue-ammar/homebrew-tinycast" = inputs.homebrew-tinycast;
       "nikitabobko/homebrew-tap" = inputs.homebrew-aerospace;
       "acsandmann/homebrew-tap" = inputs.homebrew-rift;
       "suruseas/homebrew-opossum" = inputs.homebrew-opossum;

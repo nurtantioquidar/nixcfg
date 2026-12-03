@@ -29,11 +29,6 @@
       flake = false;
     };
 
-    homebrew-tinycast = {
-      url = "github:abue-ammar/homebrew-tinycast";
-      flake = false;
-    };
-
     homebrew-aerospace = {
       url = "github:nikitabobko/homebrew-tap";
       flake = false;
