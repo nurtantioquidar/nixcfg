@@ -39,6 +39,11 @@
       flake = false;
     };
 
+    homebrew-rift = {
+      url = "github:acsandmann/homebrew-tap";
+      flake = false;
+    };
+
     homebrew-opossum = {
       url = "github:suruseas/homebrew-opossum";
       flake = false;

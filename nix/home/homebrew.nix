@@ -41,11 +41,13 @@ let
   brewfile = pkgs.writeText "user-homebrew-Brewfile" ''
     tap "homebrew/cask"
     tap "abue-ammar/tinycast"
+    tap "acsandmann/tap"
     tap "crmne/tap"
     tap "manaflow-ai/cmux"
     tap "nikitabobko/tap"
     tap "suruseas/opossum"
 
+    brew "acsandmann/tap/rift"
     brew "container"
 
     ${lib.concatMapStringsSep "\n" (cask: ''cask "${cask}"'') userCasks}

@@ -22,6 +22,7 @@
       "manaflow-ai/homebrew-cmux" = inputs.homebrew-cmux;
       "abue-ammar/homebrew-tinycast" = inputs.homebrew-tinycast;
       "nikitabobko/homebrew-tap" = inputs.homebrew-aerospace;
+      "acsandmann/homebrew-tap" = inputs.homebrew-rift;
       "suruseas/homebrew-opossum" = inputs.homebrew-opossum;
     };
   };

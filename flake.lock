@@ -177,6 +177,22 @@
         "type": "github"
       }
     },
+    "homebrew-rift": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796095538,
+        "narHash": "sha256-QJYauamLAyypH0hM0A5Jl/Tl4bNP/5wvbA6gddtG0mI=",
+        "owner": "acsandmann",
+        "repo": "homebrew-tap",
+        "rev": "913ab51f8382a6a00d1c4cfe795d54ba4d9d395a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "acsandmann",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "homebrew-tinycast": {
       "flake": false,
       "locked": {
@@ -278,6 +294,7 @@
         "homebrew-cask": "homebrew-cask",
         "homebrew-cmux": "homebrew-cmux",
         "homebrew-opossum": "homebrew-opossum",
+        "homebrew-rift": "homebrew-rift",
         "homebrew-tinycast": "homebrew-tinycast",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

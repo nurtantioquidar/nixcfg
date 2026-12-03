@@ -17,6 +17,7 @@ in
     ./claude-code.nix
     ./codex.nix
     ./aerospace.nix
+    ./rift.nix
     ./ghostty.nix
     ./herdr.nix
     ./homebrew.nix
