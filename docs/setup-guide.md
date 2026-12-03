@@ -4,7 +4,7 @@ This repository manages these host and user profiles:
 
 - `darwinConfigurations.styx` for the personal MacBook Pro, also exposed as `darwinConfigurations.MAC-F0Q3XN9HR9` (`hades`, UID 501).
 - `darwinConfigurations.MAC-YP2JJ9KNWT` for the company MacBook Air (`hades`, UID 503); it is intentionally not the personal `styx` alias.
-- The two laptops intentionally share the full Home Manager profile and most of the privileged Homebrew baseline, while retaining separate host modules. The MBA also installs Tailscale; ExpressVPN is excluded from Homebrew on both laptops.
+- The two laptops intentionally share the full Home Manager profile and most of the privileged Homebrew baseline, while retaining separate host modules. Both install the Tailscale app through their Darwin Homebrew casks; ExpressVPN is excluded from Homebrew on both laptops.
 - `nixosConfigurations.wsl` for the NixOS-WSL host.
 - `homeConfigurations.hades` for standalone macOS Home Manager activation.
 - `darwinConfigurations.luna` for the Mac mini server (`kerberos`). Follow

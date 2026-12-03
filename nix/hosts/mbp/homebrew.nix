@@ -67,10 +67,11 @@
     ];
 
     casks = [
-      "pritunl"
-      "mullvad-vpn"
       "1password"
       "cloudflare-warp"
+      # Package installer with a network extension; reaches charon's
+      # tailnet-only SSH.
+      "tailscale-app"
     ];
 
     onActivation = {
