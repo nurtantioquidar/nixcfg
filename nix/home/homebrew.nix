@@ -24,6 +24,7 @@ let
     "scroll-reverser"
     "soundsource"
     "stremio"
+    "t3-code"
     "the-unarchiver"
     "zed"
   ];
