@@ -8,6 +8,7 @@ let
   # moved through an explicit user/admin flow.
   userCasks = [
     "abue-ammar/tinycast/tinycast"
+    "antigravity-cli"
     "caffeine"
     "chatgpt"
     "claude"
