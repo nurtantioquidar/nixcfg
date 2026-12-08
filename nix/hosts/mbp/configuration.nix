@@ -10,6 +10,7 @@ in
 
     imports = [
       ./homebrew.nix
+      ./moshi.nix
       # ./launchd.nix
     ];
   };
