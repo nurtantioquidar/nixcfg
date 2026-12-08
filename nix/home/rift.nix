@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 let
   riftToggleStack = pkgs.writeShellScript "rift-toggle-stack" ''
@@ -21,6 +21,34 @@ let
 in
 {
   config = lib.mkIf pkgs.stdenv.isDarwin {
+    # Start Rift at login. Mirrors the plist `rift service install` writes and
+    # keeps its label, so `rift service restart|stop` act on this agent.
+    # Accessibility is granted to Rift.app; launching the bundle binary
+    # directly keeps Rift, not the terminal, as the responsible process.
+    launchd.agents.rift = {
+      enable = true;
+      config = {
+        Label = "git.acsandmann.rift";
+        ProgramArguments = [ "/opt/homebrew/opt/rift/Rift.app/Contents/MacOS/rift" ];
+        EnvironmentVariables = {
+          LANG = "en_US.UTF-8";
+          PATH = "${config.home.profileDirectory}/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin";
+          RUST_LOG = "error,warn,info";
+        };
+        RunAtLoad = true;
+        # Restart after a crash, but stay stopped after quitting from the menu bar.
+        KeepAlive = {
+          SuccessfulExit = false;
+          Crashed = true;
+        };
+        ProcessType = "Interactive";
+        LimitLoadToSessionType = "Aqua";
+        Nice = -20;
+        StandardOutPath = "${config.home.homeDirectory}/Library/Logs/rift.out.log";
+        StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rift.err.log";
+      };
+    };
+
     xdg.configFile."rift/config.toml".text = ''
       [settings]
       animate = false

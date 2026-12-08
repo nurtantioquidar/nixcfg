@@ -5,7 +5,8 @@
     xdg.configFile."aerospace/aerospace.toml".text = ''
       config-version = 2
 
-      start-at-login = true
+      # Rift's launch agent (nix/home/rift.nix) is the login window manager.
+      start-at-login = false
       auto-reload-config = true
 
       enable-normalization-flatten-containers = true
