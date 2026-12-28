@@ -18,6 +18,28 @@ let
       exec /opt/homebrew/bin/rift-cli execute layout toggle-orientation
     fi
   '';
+
+  riftCycleWindow = pkgs.writeShellScript "rift-cycle-window" ''
+    dir="''${1:-next}"
+    target="$(/opt/homebrew/bin/rift-cli query workspaces | ${pkgs.jq}/bin/jq -r --arg dir "$dir" '
+      ([.[] | select(.is_focused)] + [.[] | select(.is_active)])[0].windows // []
+      | length as $n
+      | if $n < 2 then empty else
+          (to_entries | map(select(.value.is_focused)) | .[0].key // 0) as $i
+          | (if $dir == "prev" then ($i - 1 + $n) % $n else ($i + 1) % $n end) as $next
+          | .[$next]
+          | "\(.id | tojson)\t\(.window_server_id // "")"
+        end
+    ')"
+    [ -n "$target" ] || exit 0
+    wid="$(printf '%s' "$target" | cut -f1)"
+    wsid="$(printf '%s' "$target" | cut -f2)"
+    if [ -n "$wsid" ]; then
+      exec /opt/homebrew/bin/rift-cli execute window focus --window-id "$wid" --window-server-id "$wsid"
+    else
+      exec /opt/homebrew/bin/rift-cli execute window focus --window-id "$wid"
+    fi
+  '';
 in
 {
   config = lib.mkIf pkgs.stdenv.isDarwin {
@@ -92,6 +114,14 @@ in
       horizontal = 8
       vertical = 8
 
+      [settings.ui.mission_control]
+      enabled = true
+      activate_on_hotkey_release = false
+      prevent_wrapping = false
+      show_empty_workspaces = false
+      window_previews = false
+      hide_toolbar = true
+
       [settings.ui.menu_bar]
       enabled = true
       show_empty = false
@@ -158,8 +188,9 @@ in
       "Alt + Shift + 8" = { move_window_to_workspace = 7 }
       "Alt + Shift + 9" = { move_window_to_workspace = 8 }
 
-      "Alt + Tab" = "next_window"
-      "Alt + Shift + Tab" = "prev_window"
+      "Alt + Tab" = { exec = ["${riftCycleWindow}", "next"] }
+      "Alt + Shift + Tab" = { exec = ["${riftCycleWindow}", "prev"] }
+      "Alt + Backquote" = "show_mission_control_all"
       "Alt + Shift + Semicolon" = { binding_mode = "service" }
 
       [binding_modes.service]
