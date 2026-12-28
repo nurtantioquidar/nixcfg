@@ -4,7 +4,7 @@
   config = lib.mkIf pkgs.stdenv.isDarwin {
     # Tinycast de-duplicates apps by bundle identifier, keeping the first match.
     # Prefer the user-owned Claude bundle over the IT-managed system copy.
-    targets.darwin.defaults."com.tinycast.app".launcherSearchScopes = [
+    targets.darwin.defaults."com.abueammar.tinycast".launcherSearchScopes = [
       "~/Applications/Claude.app"
       "/Applications"
       "/Applications/Utilities"
